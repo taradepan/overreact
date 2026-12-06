@@ -8,6 +8,18 @@ fingers or throw a peace sign, and everyone in the call sees the effect on your 
 - Works with Meet's own blur and backgrounds
 - Runs entirely on your device: no account, no server, no analytics
 
+## Install from a release
+
+Until Overreact is in the Chrome Web Store, you can load a released build by hand:
+
+1. Download `overreact-<version>.zip` from the
+   [latest release](https://github.com/taradepan/overreact/releases/latest) and unzip it.
+2. Open `chrome://extensions`, switch on **Developer mode**, choose **Load unpacked** and pick the
+   unzipped folder.
+3. Reload any Meet tab that was already open.
+
+A build loaded this way does not update itself: repeat the steps for a newer release.
+
 ## Install from source
 
 Requires [Bun](https://bun.sh) and Node 22 or newer. The extension runs in Chrome 116 or newer.
