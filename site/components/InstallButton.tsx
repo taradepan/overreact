@@ -95,7 +95,8 @@ export function InstallButton({ size }: { size: "large" | "small" }) {
     <div className={styles.wrap}>
       {button}
       <div className={styles.extra}>
-        <p className={styles.note} hidden={sent !== null}>
+        {/* Before the store listing exists nothing changes after load, so no line is kept free for a note. */}
+        <p className={styles.note} hidden={sent !== null || primary.kind === "none"}>
           {state.note}
         </p>
         {/* Always in the page, so a screen reader announces the message when it arrives. */}

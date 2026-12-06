@@ -5,7 +5,7 @@ import type { SiteConfig } from "../site.config.ts";
 import { install } from "../content/copy.ts";
 
 export type InstallState = {
-  primary: { kind: "store" | "zip" | "send" | "none"; label: string; href: string | null };
+  primary: { kind: "store" | "send" | "none"; label: string; href: string | null };
   note: string | null;
   secondary: { label: string; href: string } | null;
 };
@@ -23,27 +23,25 @@ export function storeHref(config: SiteConfig): string | null {
 export function installState(config: SiteConfig, env: { mobile: boolean; chromium: boolean }): InstallState {
   const store = storeHref(config);
 
-  // Not released anywhere yet: say so on every device, before offering to send a link.
-  if (!store && !config.buildZipUrl) {
-    return { primary: { kind: "none", label: install.none, href: null }, note: null, secondary: null };
+  // Not in the store yet: say so on every device. If a release exists, a small link leads to
+  // the steps for loading it by hand.
+  if (!store) {
+    return {
+      primary: { kind: "none", label: install.none, href: null },
+      note: null,
+      secondary: config.releaseUrl ? { label: install.early, href: config.releaseUrl } : null,
+    };
   }
   if (env.mobile) {
     return {
       primary: { kind: "send", label: install.send, href: null },
       note: install.sendNote,
-      secondary: store ? { label: install.storeLink, href: store } : null,
-    };
-  }
-  if (store) {
-    return {
-      primary: { kind: "store", label: install.store, href: store },
-      note: env.chromium ? null : install.notChrome,
-      secondary: null,
+      secondary: { label: install.storeLink, href: store },
     };
   }
   return {
-    primary: { kind: "zip", label: install.zip, href: config.buildZipUrl },
-    note: install.zipNote,
+    primary: { kind: "store", label: install.store, href: store },
+    note: env.chromium ? null : install.notChrome,
     secondary: null,
   };
 }

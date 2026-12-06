@@ -226,9 +226,9 @@ export const footer = {
 
 export const install = {
   store: "Add to Chrome",
-  zip: "Download the build",
-  zipNote: "Chrome Web Store listing in review.",
   none: "Coming to the Chrome Web Store",
+  // The small link under that button while a release exists and the store listing does not.
+  early: "Can’t wait? Load the build from GitHub",
   // The header's small button has no room for the long label.
   noneShort: "Coming soon",
   notChrome: "Needs Chrome on a computer.",

@@ -1,4 +1,4 @@
-// Every address the site links to. Fill in the three nulls when they exist; the install
+// Every address the site links to. Fill in the nulls when they exist; the install
 // button and the source links switch state on their own (see lib/install.ts).
 
 export type SiteConfig = {
@@ -8,8 +8,8 @@ export type SiteConfig = {
   storeUrl: string | null;
   /** Public source repository. */
   repoUrl: string | null;
-  /** A packaged build to download while the store listing is in review. */
-  buildZipUrl: string | null;
+  /** Steps to load a released build by hand: a small link under the button while the store listing is in review. */
+  releaseUrl: string | null;
   contact: string;
   maker: string;
   /** Added to the store link. The Chrome Web Store forwards these to Google Analytics, but only if the listing has opted in to it (Store listing > Additional metrics). */
@@ -23,7 +23,7 @@ export const siteConfig: SiteConfig = {
   siteUrl: "https://overreact.meme",
   storeUrl: null,
   repoUrl: "https://github.com/taradepan/overreact",
-  buildZipUrl: null,
+  releaseUrl: "https://github.com/taradepan/overreact#install-from-a-release",
   contact: "hi@taradepan.dev",
   maker: "Taradepan R",
   utm: { source: "overreact.meme", medium: "website", campaign: "launch" },
