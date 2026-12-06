@@ -159,7 +159,7 @@ https://overreact.meme/privacy
 
 **Contact Email** [REQUIRED]: hi@taradepan.dev (shown publicly on the listing; verified 2026-12-06)
 
-**Support URL / Email** [RECOMMENDED]: hi@taradepan.dev (add the repository's Issues page once it is public)
+**Support URL / Email** [RECOMMENDED]: https://github.com/taradepan/overreact/issues, or hi@taradepan.dev
 
 **Homepage URL** [RECOMMENDED]: https://overreact.meme
 

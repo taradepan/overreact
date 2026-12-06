@@ -9,7 +9,8 @@ Only the newest release gets fixes: the version on the Chrome Web Store, and the
 
 ## Reporting a vulnerability
 
-Email **hi@taradepan.dev**. Please do not open a public issue for a security problem.
+Use [Report a vulnerability](https://github.com/taradepan/overreact/security/advisories/new) on GitHub, or
+email **hi@taradepan.dev**. Please do not open a public issue for a security problem.
 
 Say what you found, how to reproduce it, and which versions of Chrome and Overreact you used.
 Overreact is maintained in spare time: you will get an answer as soon as possible, and credit in the
