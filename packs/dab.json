@@ -1,0 +1,16 @@
+{
+  "id": "dab",
+  "name": "Dab",
+  "hint": "Dab: face into one elbow, other arm straight out",
+  "trigger": {
+    "type": "pose",
+    "dab": {
+      "wristOut": 1.5,
+      "wristAtFace": 0.9,
+      "maxNoseRise": 0.35
+    },
+    "holdMs": 400
+  },
+  "effect": "dab",
+  "durationMs": 4000
+}

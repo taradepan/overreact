@@ -1,0 +1,111 @@
+name: Release
+
+# Pushing a tag vX.Y.Z builds that commit, publishes the ZIP as a GitHub release, then sends the same
+# ZIP to the Chrome Web Store for review. A person publishes the reviewed version in the dashboard. Set-up and steps: "Releasing an update" in CHROMEWEBSTORE.md.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+# One release at a time; a second tag waits for the first.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build and GitHub release
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write   # to create the release
+    steps:
+      # Actions are pinned to a commit, so a moved tag cannot change what runs here.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: The tag must match the version in manifest.json
+        run: |
+          version="$(node -p "require('./manifest.json').version")"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match manifest version $version"
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      # Bun installs the packages and runs the scripts, at the version package.json names.
+      # The tests and the build themselves run on Node.
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - run: bun run test
+      - run: bun run zip
+      - name: Publish the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp dist/extension.zip "overreact-$VERSION.zip"
+          sha256sum "overreact-$VERSION.zip" > "overreact-$VERSION.zip.sha256"
+          gh release create "$GITHUB_REF_NAME" "overreact-$VERSION.zip" "overreact-$VERSION.zip.sha256" \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes --title "Overreact $VERSION"
+
+  store:
+    name: Chrome Web Store
+    needs: release
+    # Skipped until the store item exists and its ids are saved as repository variables.
+    if: vars.CWS_PUBLISHER_ID != '' && vars.CWS_ITEM_ID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Give this environment a required reviewer: the upload then waits for a person to approve it.
+    environment: chrome-web-store
+    permissions:
+      contents: read
+      id-token: write   # to sign in to Google without a stored key
+    steps:
+      # The store gets the very file the GitHub release holds, not a second build.
+      - name: Download the ZIP from the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --pattern 'overreact-*.zip' --dir release
+      - id: google
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/chromewebstore
+      # Chrome Web Store API v2: upload, wait until the upload is processed, then submit for review.
+      - name: Upload and submit for review
+        env:
+          TOKEN: ${{ steps.google.outputs.access_token }}
+          ITEM: publishers/${{ vars.CWS_PUBLISHER_ID }}/items/${{ vars.CWS_ITEM_ID }}
+        run: |
+          set -euo pipefail
+          api=https://chromewebstore.googleapis.com
+          zip="$(ls release/overreact-*.zip)"
+          # Writes the answer to reply.json; on an HTTP error, prints what the store said and stops.
+          call() {
+            curl --fail-with-body -sS -H "Authorization: Bearer $TOKEN" -o reply.json "$@" || { cat reply.json; echo; exit 1; }
+          }
+
+          call -X POST -T "$zip" "$api/upload/v2/${ITEM}:upload"
+          state="$(jq -r '.uploadState' reply.json)"
+          for _ in $(seq 30); do
+            [ "$state" = IN_PROGRESS ] || break
+            sleep 10
+            call "$api/v2/${ITEM}:fetchStatus"
+            state="$(jq -r '.lastAsyncUploadState' reply.json)"
+          done
+          if [ "$state" != SUCCEEDED ]; then
+            echo "::error::the upload ended as $state"
+            cat reply.json
+            exit 1
+          fi
+
+          # Staged: once the review passes, a person publishes it in the Developer Dashboard, so a pushed tag
+          # alone never reaches users. DEFAULT_PUBLISH here would publish straight after the review.
+          call -X POST -H 'Content-Type: application/json' -d '{"publishType":"STAGED_PUBLISH"}' "$api/v2/${ITEM}:publish"
+          jq '{state, warningInfo}' reply.json

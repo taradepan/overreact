@@ -1,0 +1,23 @@
+.content {
+  padding-block: clamp(4rem, 14vh, 9rem);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--dim);
+}
+
+.title {
+  margin-top: 0.75rem;
+  font-size: var(--text-hero);
+}
+
+.body {
+  margin-top: 1rem;
+  color: var(--dim);
+}
+
+.home {
+  margin-top: 2rem;
+}

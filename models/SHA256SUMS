@@ -1,0 +1,12 @@
+# MediaPipe models (Apache-2.0), float16, "latest" as fetched on 2026-12-05 from
+# https://storage.googleapis.com/mediapipe-models/
+#   hand_landmarker/hand_landmarker/float16/latest/hand_landmarker.task
+#   pose_landmarker/pose_landmarker_full/float16/latest/pose_landmarker_full.task
+#   face_landmarker/face_landmarker/float16/latest/face_landmarker.task
+#   image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite
+# The build refuses to run if a file does not match.
+# Verify with: shasum -a 256 -c SHA256SUMS
+fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1  hand_landmarker.task
+4eaa5eb7a98365221087693fcc286334cf0858e2eb6e15b506aa4a7ecdcec4ad  pose_landmarker_full.task
+191ac9529ae506ee0beefa6b2c945a172dab9d07d1e802a290a4e4038226658b  selfie_segmenter.tflite
+64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff  face_landmarker.task

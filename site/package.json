@@ -1,0 +1,29 @@
+{
+  "name": "overreact-site",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node scripts/csp.mjs",
+    "lint": "eslint",
+    "test": "node --test \"test/*.test.ts\"",
+    "e2e": "node test/e2e.mjs",
+    "brand": "node scripts/brand.mjs",
+    "deploy": "bun run build && wrangler deploy"
+  },
+  "dependencies": {
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.0",
+    "typescript": "^5",
+    "wrangler": "^4.171.0"
+  },
+  "type": "module"
+}

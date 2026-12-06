@@ -1,0 +1,22 @@
+{
+  "id": "shrug",
+  "name": "Shrug",
+  "hint": "Experimental. Shrug with both palms up, hands out to your sides, and hold",
+  "defaultOn": false,
+  "trigger": {
+    "type": "hands",
+    "extended": [
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "minLean": 20,
+    "maxLean": 120,
+    "minApart": 3,
+    "minRise": -2.6,
+    "holdMs": 800
+  },
+  "effect": "shrug",
+  "durationMs": 4500
+}

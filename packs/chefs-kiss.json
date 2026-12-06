@@ -1,0 +1,19 @@
+{
+  "id": "chefs-kiss",
+  "name": "Chef's Kiss",
+  "hint": "Pucker your lips for a kiss and hold it",
+  "defaultOn": false,
+  "overrides": [
+    "side-eye",
+    "menacing"
+  ],
+  "trigger": {
+    "type": "face",
+    "min": {
+      "pucker": 0.9
+    },
+    "holdMs": 700
+  },
+  "effect": "chefs-kiss",
+  "durationMs": 4500
+}

@@ -1,0 +1,23 @@
+{
+  "id": "erm-actually",
+  "name": "Erm, Actually",
+  "hint": "Raise one index finger, pointing straight up",
+  "defaultOn": false,
+  "trigger": {
+    "type": "hand",
+    "extended": [
+      "index"
+    ],
+    "folded": [
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "points": {
+      "index": "up"
+    },
+    "holdMs": 700
+  },
+  "effect": "erm-actually",
+  "durationMs": 5500
+}

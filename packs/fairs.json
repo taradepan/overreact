@@ -1,0 +1,24 @@
+{
+  "id": "fairs",
+  "name": "Fairs",
+  "hint": "Make an OK sign",
+  "overrides": [
+    "za-warudo",
+    "menacing"
+  ],
+  "trigger": {
+    "type": "hand",
+    "extended": [
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "points": {
+      "palm": "up"
+    },
+    "maxPinch": 0.25,
+    "holdMs": 600
+  },
+  "effect": "fairs",
+  "durationMs": 4500
+}

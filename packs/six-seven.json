@@ -1,0 +1,15 @@
+{
+  "id": "six-seven",
+  "name": "6-7",
+  "hint": "Weigh two open hands up and down like a seesaw, four times",
+  "defaultOn": false,
+  "trigger": {
+    "type": "seesaw",
+    "swing": 0.8,
+    "flips": 3,
+    "windowMs": 2500,
+    "holdMs": 0
+  },
+  "effect": "six-seven",
+  "durationMs": 5000
+}

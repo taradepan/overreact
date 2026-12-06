@@ -1,0 +1,39 @@
+{
+  "id": "i-cant",
+  "name": "I Can't",
+  "hint": "Put both hands on your head, or cover your face with them",
+  "overrides": [
+    "menacing",
+    "za-warudo",
+    "hold-up"
+  ],
+  "trigger": {
+    "any": [
+      {
+        "type": "pose",
+        "wristsAboveEars": true,
+        "maxWristReach": 2.2
+      },
+      {
+        "type": "hands",
+        "extended": [
+          "index",
+          "middle",
+          "ring",
+          "pinky"
+        ],
+        "upright": true,
+        "maxApart": 2.2,
+        "near": {
+          "point": "palm",
+          "target": "nose",
+          "max": 1.6,
+          "orHidden": true
+        }
+      }
+    ],
+    "holdMs": 700
+  },
+  "effect": "i-cant",
+  "durationMs": 5500
+}

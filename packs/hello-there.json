@@ -1,0 +1,20 @@
+{
+  "id": "hello-there",
+  "name": "Hello There",
+  "hint": "Experimental. Wave an open hand side to side",
+  "defaultOn": false,
+  "overrides": [
+    "za-warudo"
+  ],
+  "trigger": {
+    "type": "wave",
+    "flips": 3,
+    "swing": 0.5,
+    "windowMs": 1500,
+    "gapMs": 300,
+    "minSize": 0.06,
+    "holdMs": 0
+  },
+  "effect": "hello-there",
+  "durationMs": 4500
+}

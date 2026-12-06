@@ -1,0 +1,15 @@
+{
+  "id": "infinite-void",
+  "name": "Infinite Void",
+  "hint": "Cross your index and middle finger, hand upright",
+  "trigger": {
+    "type": "hand",
+    "extended": ["index", "middle"],
+    "folded": ["ring", "pinky"],
+    "maxTipGap": 1.0,
+    "upright": true,
+    "holdMs": 500
+  },
+  "effect": "infinite-void",
+  "durationMs": 7000
+}

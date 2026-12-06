@@ -1,0 +1,74 @@
+.section {
+  padding-block: var(--section);
+  border-top: 1px solid var(--line);
+}
+
+.head {
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* One line per gesture: what you do, then what plays, in the loud type. */
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.25rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.index {
+  display: none;
+  color: var(--accent);
+}
+
+.hint {
+  max-width: 26rem;
+}
+
+.effect {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.what {
+  color: var(--dim);
+  max-width: 36rem;
+  text-wrap: pretty;
+}
+
+.name {
+  font: 800 clamp(1.875rem, 1rem + 4vw, 4rem) / 1 var(--font-display);
+  font-stretch: 125%;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.more {
+  margin-top: 1.5rem;
+  color: var(--dim);
+  max-width: var(--measure);
+}
+
+@media (min-width: 48rem) {
+  .row {
+    grid-template-columns: 3rem minmax(0, 4fr) minmax(0, 8fr);
+    gap: 1.5rem;
+    align-items: baseline;
+    padding-block: 1.25rem;
+  }
+
+  .index {
+    display: block;
+  }
+}

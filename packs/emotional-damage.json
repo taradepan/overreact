@@ -1,0 +1,24 @@
+{
+  "id": "emotional-damage",
+  "name": "Emotional Damage",
+  "hint": "Give a thumbs down",
+  "trigger": {
+    "type": "hand",
+    "extended": [
+      "thumb"
+    ],
+    "folded": [
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "points": {
+      "thumb": "down",
+      "palm": "side"
+    },
+    "holdMs": 500
+  },
+  "effect": "emotional-damage",
+  "durationMs": 4500
+}

@@ -1,0 +1,115 @@
+.section {
+  padding-block: var(--section);
+  border-top: 1px solid var(--line);
+}
+
+.head {
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.steps {
+  list-style: none;
+  padding: 0 0 0 1.5rem;
+  position: relative;
+}
+
+/* Track, then the fill on top of it. */
+.steps::after,
+.steps::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+}
+
+.steps::after {
+  background: var(--line);
+}
+
+.steps::before {
+  display: none;
+  z-index: 1;
+  background: var(--accent);
+  transform-origin: top;
+  transform: scaleY(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .steps::before {
+      display: block;
+      animation: fill 1ms linear both;
+      animation-timeline: view();
+      animation-range: entry 30% exit 60%;
+    }
+  }
+}
+
+@keyframes fill {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.step {
+  display: flex;
+  gap: 1rem;
+  padding-block: 1.5rem;
+}
+
+.step + .step {
+  border-top: 1px solid var(--line);
+}
+
+.num {
+  flex: none;
+  width: 2.5rem;
+  color: var(--dim);
+}
+
+.copy {
+  min-width: 0;
+}
+
+.copy h3 {
+  font-family: var(--font-body);
+  font-size: var(--text-l);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.copy p {
+  color: var(--dim);
+  margin-top: 0.375rem;
+  max-width: 30rem;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.after {
+  color: var(--dim);
+  margin-top: 1.5rem;
+  max-width: 30rem;
+}
+
+/* Wide screens: the title stays in view on the left while the steps scroll past on the right. */
+@media (min-width: 64rem) {
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(2rem, 5vw, 5rem);
+  }
+
+  .head {
+    position: sticky;
+    top: 6rem;
+    align-self: start;
+    margin-bottom: 0;
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "stonks",
+  "name": "Stonks",
+  "hint": "Give a thumbs up",
+  "trigger": {
+    "type": "hand",
+    "extended": [
+      "thumb"
+    ],
+    "folded": [
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "points": {
+      "thumb": "up"
+    },
+    "minSize": 0.075,
+    "holdMs": 600
+  },
+  "effect": "stonks",
+  "durationMs": 4500
+}

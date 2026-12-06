@@ -1,0 +1,25 @@
+{
+  "id": "say-cheese",
+  "name": "Say Cheese",
+  "hint": "Peace sign: index and middle finger up in a V",
+  "trigger": {
+    "type": "hand",
+    "extended": [
+      "index",
+      "middle"
+    ],
+    "folded": [
+      "ring",
+      "pinky"
+    ],
+    "straight": [
+      "index",
+      "middle"
+    ],
+    "minTipGap": 1.5,
+    "minSize": 0.04,
+    "holdMs": 600
+  },
+  "effect": "say-cheese",
+  "durationMs": 4500
+}

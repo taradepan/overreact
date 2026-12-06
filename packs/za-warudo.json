@@ -1,0 +1,19 @@
+{
+  "id": "za-warudo",
+  "name": "Za Warudo",
+  "hint": "Push an open palm close to the camera",
+  "trigger": {
+    "type": "hand",
+    "extended": [
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "upright": true,
+    "minSize": 0.28,
+    "holdMs": 400
+  },
+  "effect": "za-warudo",
+  "durationMs": 7000
+}

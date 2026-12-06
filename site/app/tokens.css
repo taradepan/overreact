@@ -1,0 +1,39 @@
+/* Design tokens. A warm near-black room, bone-white type and one hot accent: the yellow of the
+   spark in the extension's icon.
+   Corners: fields 8, buttons round. */
+
+:root {
+  color-scheme: dark;
+
+  --bg: #0c0c0b;
+  --raised: #181816;
+  --hover: #21211e;
+  --line: #2c2b28;
+  --track: #6d6a63;
+  --text: #f3efe6;
+  --dim: #a39f95;
+  --accent: #ffd84d;
+  --focus: #fff1b8;
+  --ok: #4ade80;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-wide, var(--font-body));
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --text-xs: 0.8125rem; /* 13 */
+  --text-s: 1rem; /* 16 */
+  --text-m: 1.125rem; /* 18, the lead */
+  --text-l: 1.25rem; /* 20 */
+  --text-xl: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem); /* 36 */
+  --text-2xl: clamp(2.125rem, 1rem + 4.6vw, 4.75rem); /* 76 */
+  --text-hero: clamp(2.5rem, 8.4vw, 7.75rem); /* 124: the second line still fits the column */
+
+  --radius-s: 8px;
+
+  --page: 75rem; /* 1200 */
+  --gutter: clamp(1.25rem, 0.5rem + 3.5vw, 3rem);
+  --section: clamp(5rem, 2.5rem + 10vw, 10rem); /* 80 to 160 between sections */
+  --measure: 34rem;
+}

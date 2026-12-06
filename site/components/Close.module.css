@@ -1,0 +1,66 @@
+.section {
+  padding-block: var(--section);
+  border-top: 1px solid var(--line);
+  overflow: clip;
+}
+
+.title {
+  font-size: clamp(2.75rem, 14.5vw, 12.5rem);
+  font-weight: 500;
+  line-height: 0.95;
+}
+
+.title span {
+  display: block;
+  white-space: nowrap;
+}
+
+/* The word does what it says: it starts plain and stretches as it scrolls into view. */
+.loud {
+  font-weight: 800;
+  font-stretch: 125%;
+  color: var(--accent);
+}
+
+.body {
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+  font-size: var(--text-m);
+  color: var(--dim);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--dim);
+}
+
+@keyframes overreact {
+  from {
+    font-weight: 500;
+    font-stretch: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .loud {
+      animation: overreact 1ms var(--ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}

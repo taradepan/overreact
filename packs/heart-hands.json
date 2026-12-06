@@ -1,0 +1,23 @@
+{
+  "id": "heart-hands",
+  "name": "Heart Hands",
+  "hint": "Make a heart with both hands: fingertips touching on top, thumbs at the bottom",
+  "overrides": [
+    "menacing",
+    "deal-with-it",
+    "web-shooter",
+    "rock-on"
+  ],
+  "trigger": {
+    "type": "hands",
+    "tipsTogether": {
+      "index": 0.5,
+      "thumb": 0.6
+    },
+    "thumbsBelow": true,
+    "minApart": 1.5,
+    "holdMs": 500
+  },
+  "effect": "heart-hands",
+  "durationMs": 4500
+}

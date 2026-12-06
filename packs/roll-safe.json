@@ -1,0 +1,27 @@
+{
+  "id": "roll-safe",
+  "name": "Roll Safe",
+  "hint": "Tap your temple with one index finger",
+  "overrides": [
+    "erm-actually"
+  ],
+  "trigger": {
+    "type": "hand",
+    "extended": [
+      "index"
+    ],
+    "folded": [
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "near": {
+      "point": "indexTip",
+      "target": "temple",
+      "max": 0.75
+    },
+    "holdMs": 600
+  },
+  "effect": "roll-safe",
+  "durationMs": 5000
+}

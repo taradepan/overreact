@@ -1,0 +1,253 @@
+@import "./tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--text);
+  font: 100%/1.55 var(--font-body);
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--track);
+  text-underline-offset: 0.2em;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+kbd {
+  font: 0.85em var(--font-mono);
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.1em 0.4em;
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* First stop for keyboard users. */
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  top: 0.75rem;
+  z-index: 10;
+  padding: 0.5rem 0.875rem;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  transform: translateY(-200%);
+}
+
+.skip:focus-visible {
+  transform: none;
+}
+
+/* The page's one column. */
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--page));
+  margin-inline: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Shared pieces. Every section uses these, so the page reads as one hand. */
+
+/* Small mono label above a section title, and anywhere else a label is needed. */
+.eyebrow {
+  font: 500 var(--text-xs) / 1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+/* Sections are numbered, like chapters. */
+main {
+  counter-reset: chapter;
+}
+
+main section[aria-labelledby] {
+  counter-increment: chapter;
+}
+
+main section[aria-labelledby] .eyebrow::before {
+  content: counter(chapter, decimal-leading-zero);
+  margin-right: 0.875em;
+  color: var(--accent);
+}
+
+.section-title {
+  font-size: var(--text-2xl);
+  font-weight: 750;
+  font-stretch: 118%;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  margin-top: 1rem;
+  max-width: 16ch;
+}
+
+/* A title comes up from behind its own baseline as it scrolls in. */
+@keyframes title-up {
+  from {
+    transform: translateY(70%);
+    clip-path: inset(0 -5% 70% -5%);
+  }
+  to {
+    transform: none;
+    clip-path: inset(-20% -5% -20% -5%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .section-title {
+      animation: title-up 1ms var(--ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+  }
+}
+
+.section-intro {
+  font-size: var(--text-l);
+  color: var(--dim);
+  max-width: var(--measure);
+  margin-top: 1.5rem;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3.5rem;
+  padding: 0 1.75rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: 600 var(--text-s) / 1.2 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out),
+    transform 120ms var(--ease-out);
+}
+
+.button-primary {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.button-secondary {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--text);
+}
+
+.button-small {
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  font-size: 0.9375rem;
+}
+
+/* A button with nowhere to go yet: plain text, not a dead link. */
+.button[data-inactive] {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--dim);
+  cursor: default;
+}
+
+.button:active:not([data-inactive]) {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button-primary:hover:not([data-inactive]) {
+    background: var(--focus);
+  }
+
+  .button-secondary:hover {
+    background: var(--hover);
+    border-color: var(--track);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

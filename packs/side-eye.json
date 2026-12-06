@@ -1,0 +1,19 @@
+{
+  "id": "side-eye",
+  "name": "Side Eye",
+  "hint": "Give a hard side eye: eyes all the way to one side, head still",
+  "defaultOn": false,
+  "trigger": {
+    "type": "face",
+    "min": {
+      "sideEye": 0.9
+    },
+    "max": {
+      "pucker": 0.4,
+      "jawOpen": 0.3
+    },
+    "holdMs": 900
+  },
+  "effect": "side-eye",
+  "durationMs": 4500
+}

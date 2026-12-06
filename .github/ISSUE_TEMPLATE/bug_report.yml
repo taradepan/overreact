@@ -1,0 +1,47 @@
+name: Bug report
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Security problem? Do not report it here: see SECURITY.md.
+        Please do not post a screenshot that shows a meeting code or another person's face.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: And what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Join a Meet call with the camera on
+        2. Hold a thumbs up
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: status
+    attributes:
+      label: Status line in the popup
+      description: Click the Overreact icon while in the call and copy the text under the title, including any "Last error".
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Overreact version (chrome://extensions), Chrome version (chrome://version) and operating system.
+    validations:
+      required: true
+  - type: dropdown
+    id: meet
+    attributes:
+      label: Meet's own background effect
+      options:
+        - "Off"
+        - Blur
+        - A background picture
+        - Not sure

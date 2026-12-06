@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Nothing on this page may talk to the network beyond this server. This also blocks the usage
+     metrics that MediaPipe would otherwise upload to Google. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; img-src 'self' blob: data:; media-src 'self' blob: mediastream:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+<title>Overreact sample</title>
+<style>
+  :root { color-scheme: dark; --bg: #0c0c0b; --panel: #181816; --line: #2c2b28; --text: #f3efe6; --dim: #a39f95; --accent: #ffd84d; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); font: 15px/1.45 -apple-system, "Segoe UI", Roboto, sans-serif; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; padding: 24px; align-items: start; }
+  /* The camera stays put while the meme list scrolls; it is capped so it always fits the window. */
+  main { min-width: 0; position: sticky; top: 24px; }
+  canvas { display: block; width: min(100%, (100vh - 100px) * 16 / 9); aspect-ratio: 16 / 9; background: #000; border-radius: 14px; border: 1px solid var(--line); }
+  #status { margin: 12px 2px 0; color: var(--dim); font-variant-numeric: tabular-nums; }
+  aside { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  h1 { margin: 0 0 4px; font-size: 18px; }
+  .note { margin: 0 0 16px; color: var(--dim); font-size: 13px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  li { border: 1px solid var(--line); border-radius: 10px; padding: 12px; transition: border-color 0.2s; }
+  li.on { border-color: var(--accent); }
+  .name { font-weight: 600; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+  .name input { accent-color: var(--accent); width: 15px; height: 15px; margin: 0; }
+  li.off .hint, li.off .name span { opacity: 0.55; }
+  .hint { color: var(--dim); font-size: 13px; margin: 2px 0 10px; }
+  .bar { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; margin-bottom: 10px; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .debug { color: var(--dim); font: 12px/1.4 ui-monospace, monospace; }
+  .debug:not(:empty) { margin-bottom: 10px; }
+  button { font: inherit; font-size: 13px; color: var(--text); background: #20202e; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  #stop { width: 100%; margin-top: 14px; }
+  kbd { font: 12px ui-monospace, monospace; background: #20202e; border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
+  @media (max-width: 860px) { body { grid-template-columns: 1fr; } main { position: static; } canvas { width: 100%; } }
+</style>
+</head>
+<body>
+<main>
+  <canvas id="out" width="1280" height="720"></canvas>
+  <p id="status">Starting…</p>
+</main>
+<aside>
+  <h1>Overreact</h1>
+  <p class="note">This is what others in the call would see (not mirrored). Hold a gesture until its bar fills. Untick a meme to switch it off.</p>
+  <ul id="packs"></ul>
+  <button id="stop" type="button">Stop effect (<kbd>Esc</kbd>)</button>
+  <p class="note" style="margin: 14px 0 0"><kbd>D</kbd> shows the tracked points and the live numbers behind each gesture.</p>
+  <p class="note" style="margin: 8px 0 0"><kbd>R</kbd> records 6 seconds of tracked points to a file on this computer, for tuning a gesture: numbers only, no picture, nothing uploaded.</p>
+</aside>
+<script type="module" src="main.js"></script>
+</body>
+</html>

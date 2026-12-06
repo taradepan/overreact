@@ -1,0 +1,16 @@
+# Dependencies and build output
+node_modules/
+dist/
+*.zip
+
+# Local files
+.DS_Store
+.env
+.env.*
+*.log
+.vscode/
+.idea/
+.claude/
+
+# Working notes, not for publication
+docs/research/

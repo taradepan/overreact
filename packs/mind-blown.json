@@ -1,0 +1,20 @@
+{
+  "id": "mind-blown",
+  "name": "Mind Blown",
+  "hint": "Experimental. Both hands beside your temples for a beat, then sweep them out to the sides",
+  "defaultOn": false,
+  "trigger": {
+    "type": "burst",
+    "near": 2.1,
+    "maxDrop": 1.0,
+    "dwellMs": 100,
+    "far": 2.4,
+    "grow": 0.7,
+    "maxFall": 0.8,
+    "gapMs": 500,
+    "stickyMs": 400,
+    "holdMs": 0
+  },
+  "effect": "mind-blown",
+  "durationMs": 5000
+}

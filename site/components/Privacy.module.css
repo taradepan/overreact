@@ -1,0 +1,80 @@
+.section {
+  padding-block: var(--section);
+  border-top: 1px solid var(--line);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.5rem, 5vw, 5rem);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.facts {
+  margin: 0;
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  padding-block: clamp(1.5rem, 3vw, 2.25rem);
+  border-top: 1px solid var(--line);
+}
+
+/* The section's own number belongs to its title, not to each fact. */
+.section .fact :global(.eyebrow)::before {
+  content: none;
+}
+
+.fact dd {
+  margin: 0;
+}
+
+.value {
+  display: block;
+  font: 750 var(--text-xl) / 1.1 var(--font-display);
+  font-stretch: 118%;
+  letter-spacing: -0.005em;
+  overflow-wrap: anywhere;
+}
+
+.body {
+  display: block;
+  margin-top: 0.625rem;
+  color: var(--dim);
+  max-width: 30rem;
+}
+
+.none {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--dim);
+}
+
+@media (min-width: 48rem) {
+  .fact {
+    grid-template-columns: 9rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+}
+
+@media (min-width: 64rem) {
+  .grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+}

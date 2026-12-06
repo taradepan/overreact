@@ -1,0 +1,35 @@
+{
+  "id": "absolute-cinema",
+  "name": "Absolute Cinema",
+  "hint": "Raise both arms: elbows out, forearms straight up",
+  "overrides": [
+    "hold-up"
+  ],
+  "trigger": {
+    "type": "pose",
+    "limbs": [
+      [
+        0.926,
+        0.378
+      ],
+      [
+        0.066,
+        -0.998
+      ],
+      [
+        -0.981,
+        0.196
+      ],
+      [
+        0.18,
+        -0.984
+      ]
+    ],
+    "maxDeg": 35,
+    "wristsAboveShoulders": true,
+    "minWristGap": 1.7,
+    "holdMs": 600
+  },
+  "effect": "absolute-cinema",
+  "durationMs": 5000
+}

@@ -1,0 +1,21 @@
+{
+  "id": "vibe-check",
+  "name": "Vibe Check",
+  "hint": "Thumb and pinky out, other fingers folded",
+  "trigger": {
+    "type": "hand",
+    "extended": [
+      "thumb",
+      "pinky"
+    ],
+    "folded": [
+      "index",
+      "middle",
+      "ring"
+    ],
+    "minSize": 0.075,
+    "holdMs": 500
+  },
+  "effect": "vibe-check",
+  "durationMs": 4500
+}

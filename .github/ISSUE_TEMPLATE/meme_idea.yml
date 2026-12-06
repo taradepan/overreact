@@ -1,0 +1,32 @@
+name: Meme idea
+description: Suggest a new meme effect
+labels: [meme]
+body:
+  - type: input
+    id: meme
+    attributes:
+      label: The meme
+      description: Its name, and a link that shows it if you have one.
+    validations:
+      required: true
+  - type: input
+    id: gesture
+    attributes:
+      label: The gesture that triggers it
+      description: A hand sign, pose or facial expression people do not make by accident. No voice triggers.
+    validations:
+      required: true
+  - type: textarea
+    id: effect
+    attributes:
+      label: What appears on the video
+      description: Lettering, shapes, what happens to the person and the background.
+    validations:
+      required: true
+  - type: checkboxes
+    id: drawn
+    attributes:
+      label: Artwork
+      options:
+        - label: It can be drawn by code, without image, video or sound files taken from a film, show or game.
+          required: true

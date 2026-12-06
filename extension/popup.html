@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Overreact</title>
+<style>
+  /* One accent, one grey family (warm, no tint of the accent). Corners: rows 8, buttons and fields 6, switches round.
+     Type: the display face names the product and each meme; the system face is for reading. */
+  @font-face { font-family: "Overreact Display"; src: url("fonts/OverreactDisplay.woff2") format("woff2"); font-weight: 400 800; font-stretch: 100% 125%; font-display: block; }
+  :root {
+    color-scheme: dark;
+    --bg: #0c0c0b; --raised: #181816; --hover: #21211e; --line: #2c2b28; --track: #6d6a63;
+    --text: #f3efe6; --dim: #a39f95; --accent: #ffd84d; --on-accent: #17160f; --focus: #fff1b8;
+    --ok: #4ade80; --warn: #fb923c; --bad: #f87171;
+    --display: "Overreact Display", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  /* Fixed size: a long status takes room from the list, never pushes Stop out of view. */
+  body { margin: 0; width: 380px; height: 600px; padding: 14px 14px 12px; display: flex; flex-direction: column; gap: 10px;
+    background: var(--bg); color: var(--text); font: 13px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  header { display: flex; align-items: center; gap: 9px; }
+  header img { border-radius: 5px; }
+  h1 { margin: 0; flex: 1; font: 750 17px/1 var(--display); font-stretch: 118%; letter-spacing: -0.01em; }
+  .master { display: flex; align-items: center; gap: 8px; color: var(--dim); font-size: 12px; cursor: pointer; }
+
+  /* Two lines kept free, so the controls below do not move as the text changes. */
+  #status { margin: 0; min-height: 2.9em; max-height: 8.7em; overflow-y: auto; color: var(--dim); overflow-wrap: anywhere; }
+  #status b { color: var(--text); font-weight: 600; }
+  #status .dot { display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: var(--track); }
+  #status .ok { background: var(--ok); } #status .warn { background: var(--warn); } #status .bad { background: var(--bad); }
+  #status .error { display: block; margin-top: 2px; color: var(--bad); }
+
+  input[type=search] { width: 100%; height: 32px; padding: 0 10px; border: 1px solid var(--track); border-radius: 6px; background: var(--raised); color: var(--text); font: inherit; }
+  input[type=search]::placeholder { color: var(--dim); }
+
+  .bar { display: flex; align-items: center; gap: 6px; }
+  #count { flex: 1; color: var(--dim); font-variant-numeric: tabular-nums; }
+  button { font: inherit; font-size: 12px; color: var(--text); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; cursor: pointer; transition: transform 120ms var(--ease-out); }
+  button:not(:disabled):active { transform: scale(0.97); }
+  button:disabled { color: var(--dim); background: none; cursor: default; }
+  .quiet { display: grid; place-items: center; width: 26px; height: 26px; padding: 0; background: none; border-color: transparent; color: var(--dim); }
+  .quiet:disabled { color: var(--track); border-color: transparent; }
+
+  /* Only the list scrolls. */
+  ul { list-style: none; margin: 0 -6px; padding: 0; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line) transparent;
+    padding-bottom: 14px; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 18px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 18px), transparent); }   /* the list fades out, it is not cut mid-letter */
+  li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 8px; border-radius: 8px; }
+  li label { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; cursor: pointer; }
+  .name { font: 650 13.5px/1.25 var(--display); font-stretch: 106%; word-spacing: 0.08em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hint { color: var(--dim); font-size: 12px; overflow-wrap: anywhere; }   /* the hint is the instruction: it wraps, it is never cut */
+  li:has(input:not(:checked)) .name, .paused .name { color: var(--dim); font-weight: 500; }
+  .intro { margin: 0; color: var(--dim); font-size: 12px; }
+  #empty { flex: 1; margin: 0; padding-top: 32px; text-align: center; color: var(--dim); overflow-wrap: anywhere; }
+  #empty button { margin-top: 10px; }
+
+  /* A switch is a checkbox drawn as a track and a thumb. On: the accent, with a dark thumb. */
+  input[role=switch] { appearance: none; position: relative; flex: none; width: 30px; height: 18px; margin: 0; border-radius: 9px; background: var(--track); cursor: pointer; transition: background-color 120ms var(--ease-out); }
+  input[role=switch]::before { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--text); transition: transform 120ms var(--ease-out), background-color 120ms var(--ease-out); }
+  input[role=switch]::after { content: ""; position: absolute; inset: -9px -6px; }   /* a larger area to hit */
+  input[role=switch]:checked { background: var(--accent); }
+  input[role=switch]:checked::before { transform: translateX(12px); background: var(--on-accent); }
+  .paused input[role=switch]:checked { background: var(--track); }   /* effects are off as a whole: no meme reads as live */
+
+  /* Stop is the one filled button, and only while there is something to stop. */
+  #stop { width: 100%; padding: 7px; font-size: 13px; }
+  #stop:not(:disabled) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+  footer p { margin: 0; color: var(--dim); font-size: 12px; text-align: center; }
+  kbd { font: 11px ui-monospace, monospace; background: var(--raised); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+
+  @media (hover: hover) and (pointer: fine) {
+    li:hover { background: var(--raised); }
+    button:not(:disabled):hover { background: var(--hover); border-color: var(--track); color: var(--text); }
+    #stop:not(:disabled):hover { background: var(--focus); border-color: var(--focus); color: var(--on-accent); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    button, input[role=switch], input[role=switch]::before { transition: none; }
+    button:not(:disabled):active { transform: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <img src="icons/icon-48.png" width="22" height="22" alt="">
+  <h1 translate="no">Overreact</h1>
+  <label class="master">Effects <input type="checkbox" role="switch" id="enabled"></label>
+</header>
+<p id="status" aria-live="polite">Checking…</p>
+<button id="stop" type="button" disabled>Stop Effect Now</button>
+<input type="search" id="search" placeholder="Search memes…" aria-label="Search memes" autocomplete="off" spellcheck="false">
+<div class="bar">
+  <span id="count"></span>
+  <button id="undo" type="button" hidden>Undo</button>
+  <button id="none" type="button">All Off</button>
+  <button id="defaults" type="button">Defaults</button>
+</div>
+<p class="intro">Hold a gesture for a second in a call. Play previews a meme.</p>
+<ul id="packs"></ul>
+<p id="empty" hidden>No meme matches “<span id="term"></span>”.<br><button id="clear" type="button">Clear Search</button></p>
+<footer>
+  <p>In Meet, <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd> also stops an effect.</p>
+</footer>
+<template id="row">
+  <li>
+    <label><span class="name"></span><span class="hint"></span></label>
+    <button type="button" class="quiet"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z" fill="currentColor"/></svg></button>
+    <input type="checkbox" role="switch">
+  </li>
+</template>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

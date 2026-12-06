@@ -1,0 +1,26 @@
+{
+  "id": "live-long",
+  "name": "Live Long and Prosper",
+  "hint": "Open hand, fingers split into a V between middle and ring",
+  "overrides": [
+    "za-warudo",
+    "hold-up",
+    "menacing"
+  ],
+  "trigger": {
+    "type": "hand",
+    "extended": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "upright": true,
+    "minSplit": 1.6,
+    "minSize": 0.075,
+    "holdMs": 600
+  },
+  "effect": "live-long",
+  "durationMs": 4500
+}

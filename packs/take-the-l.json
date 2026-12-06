@@ -1,0 +1,30 @@
+{
+  "id": "take-the-l",
+  "name": "Take the L",
+  "hint": "Experimental. Make an L with thumb and index finger on your forehead",
+  "defaultOn": false,
+  "overrides": [
+    "erm-actually"
+  ],
+  "trigger": {
+    "type": "hand",
+    "extended": [
+      "thumb",
+      "index"
+    ],
+    "folded": [
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "near": {
+      "point": "palm",
+      "target": "nose",
+      "max": 1.8
+    },
+    "minRise": 0.6,
+    "holdMs": 700
+  },
+  "effect": "take-the-l",
+  "durationMs": 4500
+}

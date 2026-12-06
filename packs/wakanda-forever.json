@@ -1,0 +1,13 @@
+{
+  "id": "wakanda-forever",
+  "name": "Wakanda Forever",
+  "hint": "Experimental. Cross your forearms on your chest, fists at your shoulders, and hold",
+  "defaultOn": false,
+  "trigger": {
+    "type": "pose",
+    "wristsAtOppositeShoulders": 0.6,
+    "holdMs": 700
+  },
+  "effect": "wakanda-forever",
+  "durationMs": 5000
+}

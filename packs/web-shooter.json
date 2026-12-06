@@ -1,0 +1,21 @@
+{
+  "id": "web-shooter",
+  "name": "Web Shooter",
+  "hint": "Thumb, index and pinky out, middle two fingers folded",
+  "trigger": {
+    "type": "hand",
+    "extended": [
+      "thumb",
+      "index",
+      "pinky"
+    ],
+    "folded": [
+      "middle",
+      "ring"
+    ],
+    "minSize": 0.075,
+    "holdMs": 500
+  },
+  "effect": "web-shooter",
+  "durationMs": 4500
+}

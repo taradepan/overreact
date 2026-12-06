@@ -1,0 +1,108 @@
+.hero {
+  padding-top: clamp(2rem, 5vw, 4rem);
+}
+
+/* The headline is the page's idea in type: a calm first line, then one that got out of hand. */
+.title {
+  font-size: var(--text-hero);
+  line-height: 1;
+  margin-top: 1.25rem;
+  text-wrap: balance;
+}
+
+.title span {
+  display: block;
+}
+
+.calm {
+  font-weight: 500;
+}
+
+.loud {
+  font-weight: 800;
+  font-stretch: 125%;
+  color: var(--accent);
+  transform-origin: 0 60%;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  margin-top: clamp(1.75rem, 4vw, 3rem);
+}
+
+.lead {
+  font-size: var(--text-m);
+  color: var(--dim);
+  max-width: var(--measure);
+}
+
+@media (min-width: 48rem) {
+  .lead {
+    font-size: var(--text-l);
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.ask {
+  font-size: var(--text-xs);
+  color: var(--dim);
+  max-width: 28rem;
+  margin-top: 0.75rem;
+}
+
+.trust {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: var(--text-xs);
+  color: var(--text);
+  margin-top: 1.25rem;
+}
+
+.dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ok);
+  transform: translateY(-1px);
+}
+
+@media (min-width: 64rem) {
+  .grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+  }
+}
+
+/* The second line starts as calm as the first, then gets out of hand. Once, on load. */
+@media (prefers-reduced-motion: no-preference) {
+  .loud {
+    animation: out-of-hand 900ms var(--ease-out) 500ms both;
+  }
+}
+
+@keyframes out-of-hand {
+  from {
+    color: var(--text);
+    transform: scaleX(0.8);
+  }
+
+  55% {
+    color: var(--accent);
+    transform: scaleX(1.03) skewX(-5deg);
+  }
+
+  to {
+    color: var(--accent);
+    transform: none;
+  }
+}

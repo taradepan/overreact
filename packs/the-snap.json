@@ -1,0 +1,19 @@
+{
+  "id": "the-snap",
+  "name": "The Snap",
+  "hint": "Snap your fingers: press thumb to middle finger, hold a beat, snap",
+  "trigger": {
+    "type": "snap",
+    "cocked": 0.3,
+    "cockedMs": 150,
+    "released": 0.55,
+    "drop": 0.25,
+    "gapMs": 300,
+    "still": 0.6,
+    "minSize": 0.075,
+    "stickyMs": 400,
+    "holdMs": 0
+  },
+  "effect": "the-snap",
+  "durationMs": 6000
+}

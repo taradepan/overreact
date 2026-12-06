@@ -1,0 +1,18 @@
+{
+  "id": "jaw-drop",
+  "name": "Jaw Drop",
+  "hint": "Drop your jaw: mouth wide open in shock",
+  "defaultOn": false,
+  "trigger": {
+    "type": "face",
+    "min": {
+      "jawOpen": 0.5
+    },
+    "max": {
+      "smile": 0.8
+    },
+    "holdMs": 500
+  },
+  "effect": "jaw-drop",
+  "durationMs": 4500
+}

@@ -1,0 +1,22 @@
+{
+  "id": "flex",
+  "name": "Flex",
+  "hint": "Flex one bicep: elbow out to the side, fist up by your head",
+  "overrides": [
+    "emotional-damage"
+  ],
+  "trigger": {
+    "type": "pose",
+    "flex": {
+      "elbowOut": 0.9,
+      "elbowLevel": 0.5,
+      "forearmUp": 0.25,
+      "wristOverNose": -0.15,
+      "otherWristBelow": 0.8,
+      "fistAtWrist": 0.4
+    },
+    "holdMs": 600
+  },
+  "effect": "flex",
+  "durationMs": 4500
+}

@@ -1,0 +1,21 @@
+{
+  "id": "rock-on",
+  "name": "Rock On",
+  "hint": "Index and pinky up, thumb tucked over the middle two",
+  "trigger": {
+    "type": "hand",
+    "extended": [
+      "index",
+      "pinky"
+    ],
+    "folded": [
+      "thumb",
+      "middle",
+      "ring"
+    ],
+    "minSize": 0.075,
+    "holdMs": 500
+  },
+  "effect": "rock-on",
+  "durationMs": 4500
+}

@@ -1,0 +1,23 @@
+{
+  "id": "deal-with-it",
+  "name": "Deal With It",
+  "hint": "Make a finger gun: index pointing sideways, thumb up",
+  "trigger": {
+    "type": "hand",
+    "extended": [
+      "thumb",
+      "index"
+    ],
+    "folded": [
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "points": {
+      "index": "side"
+    },
+    "holdMs": 500
+  },
+  "effect": "deal-with-it",
+  "durationMs": 5000
+}

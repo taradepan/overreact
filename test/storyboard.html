@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+<title>Overreact storyboard</title>
+<style>
+  body { margin: 0; background: #111; }
+  #sheet { display: grid; grid-template-columns: repeat(3, 640px); width: 1920px; }
+  figure { margin: 0; position: relative; }
+  figure canvas { display: block; }
+  figcaption { position: absolute; left: 6px; top: 4px; font: 600 15px ui-monospace, monospace; color: #fff; background: rgba(0,0,0,.6); padding: 1px 6px; }
+</style>
+</head>
+<body>
+<div id="sheet"></div>
+<script type="module" src="storyboard.js"></script>
+</body>
+</html>

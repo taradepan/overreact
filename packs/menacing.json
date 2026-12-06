@@ -1,0 +1,25 @@
+{
+  "id": "menacing",
+  "name": "Menacing",
+  "hint": "Cover your face with an open hand",
+  "overrides": [
+    "za-warudo"
+  ],
+  "trigger": {
+    "type": "hand",
+    "extended": [
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "near": {
+      "point": "palm",
+      "target": "nose",
+      "max": 1.4
+    },
+    "holdMs": 700
+  },
+  "effect": "menacing",
+  "durationMs": 5500
+}

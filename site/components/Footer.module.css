@@ -1,0 +1,49 @@
+.footer {
+  padding-block: 2.5rem;
+  border-top: 1px solid var(--line);
+  font-size: var(--text-xs);
+  color: var(--dim);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--dim);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav a:hover {
+    color: var(--text);
+  }
+}
+
+.trademark {
+  max-width: 44rem;
+  margin-top: 1.5rem;
+}
+
+.trademark + .trademark {
+  margin-top: 0.5rem;
+}

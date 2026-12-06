@@ -1,0 +1,24 @@
+{
+  "id": "hold-up",
+  "name": "Hold Up",
+  "hint": "Show both palms to the camera, fingers up",
+  "overrides": [
+    "za-warudo",
+    "menacing",
+    "shrug"
+  ],
+  "trigger": {
+    "type": "hands",
+    "extended": [
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "upright": true,
+    "maxOffset": 2,
+    "holdMs": 600
+  },
+  "effect": "hold-up",
+  "durationMs": 4500
+}
