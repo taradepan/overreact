@@ -68,11 +68,14 @@ export function InstallButton({ size }: { size: "large" | "small" }) {
     }
   }
 
+  const none = primary.kind === "none";
+  const { repoUrl } = siteConfig;
+
   let button;
-  if (primary.kind === "none") {
+  if (none) {
     button = (
-      <span className={`button ${sizeClass}`} data-inactive="">
-        {large ? primary.label : install.noneShort}
+      <span className="button button-small" data-inactive="">
+        {install.noneShort}
       </span>
     );
   } else if (primary.kind === "send") {
@@ -83,7 +86,7 @@ export function InstallButton({ size }: { size: "large" | "small" }) {
     );
   } else {
     button = (
-      <a className={buttonClass} href={primary.href ?? undefined} rel={primary.kind === "store" ? "noopener" : undefined}>
+      <a className={buttonClass} href={primary.href ?? undefined} rel="noopener">
         {primary.label}
       </a>
     );
@@ -91,31 +94,52 @@ export function InstallButton({ size }: { size: "large" | "small" }) {
 
   if (!large) return button;
 
+  const extra = state.secondary && (
+    <a className={styles.link} href={state.secondary.href} rel="noopener">
+      <span className={styles.label}>{state.secondary.label}</span>
+      {none && (
+        <span className={styles.arrow} aria-hidden="true">
+          →
+        </span>
+      )}
+    </a>
+  );
+
   return (
-    <div className={styles.wrap}>
-      {button}
-      <div className={styles.extra}>
-        {/* Before the store listing exists nothing changes after load, so no line is kept free for a note. */}
-        <p className={styles.note} hidden={sent !== null || primary.kind === "none"}>
-          {state.note}
+    <div>
+      {/* Not in the store yet: that is a status, not a button. The repository is the one thing
+          to press, and the steps for loading a release by hand sit beside it. */}
+      {none && (
+        <p className={styles.status}>
+          <span className={styles.pending} aria-hidden="true" />
+          {primary.label}
         </p>
-        {/* Always in the page, so a screen reader announces the message when it arrives. */}
-        <div role="status">
-          {sent && (
-            <p className={styles.note}>
-              {sent === "copied" ? `${install.copied} ` : null}
-              <a className={styles.link} href={mailto}>
-                {install.email}
-              </a>
-            </p>
-          )}
-        </div>
-        {state.secondary && (
-          <a className={styles.link} href={state.secondary.href} rel="noopener">
-            {state.secondary.label}
+      )}
+      <div className={styles.row}>
+        {!none && button}
+        {repoUrl && (
+          <a className={`button ${none ? `button-primary ${styles.button}` : "button-secondary"}`} href={repoUrl} rel="noopener">
+            {none ? install.github : install.source}
           </a>
         )}
+        {none && extra}
       </div>
+      {/* Before the store listing exists nothing changes after load, so no line is kept free for a note. */}
+      <p className={styles.note} hidden={sent !== null || none}>
+        {state.note}
+      </p>
+      {/* Always in the page, so a screen reader announces the message when it arrives. */}
+      <div role="status">
+        {sent && (
+          <p className={styles.note}>
+            {sent === "copied" ? `${install.copied} ` : null}
+            <a className={styles.link} href={mailto}>
+              <span className={styles.label}>{install.email}</span>
+            </a>
+          </p>
+        )}
+      </div>
+      {!none && extra}
     </div>
   );
 }

@@ -44,18 +44,11 @@
   }
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 0.75rem;
-}
-
 .ask {
   font-size: var(--text-xs);
   color: var(--dim);
   max-width: 28rem;
-  margin-top: 0.75rem;
+  margin-top: 1.5rem;
 }
 
 .trust {
@@ -80,6 +73,11 @@
   .grid {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     align-items: start;
+  }
+
+  /* Side by side: the small label's first line sits on the lead's first baseline. */
+  .get {
+    padding-top: 0.5rem;
   }
 }
 

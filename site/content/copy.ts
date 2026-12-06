@@ -34,7 +34,6 @@ export const hero = {
   ].join(" "),
   trust: "Runs on your device. No account, no server, no analytics.",
   ask: "One site, meet.google.com, so it can draw on the camera video you send. One permission, storage, to remember your settings. Nothing else.",
-  source: "View source",
 };
 
 // Plain names for a dozen of the gestures, in the band under the hero. Only gestures that are
@@ -213,7 +212,6 @@ export const close = {
   title: ["Go on.", "Overreact."],
   body: "Free and open source. One permission, one site.",
   meta: (p: { version: string; minChrome: string }) => [`Version ${p.version}`, "MIT licence", `Chrome\u00a0${p.minChrome} or newer`],
-  source: "View source",
 };
 
 export const footer = {
@@ -226,9 +224,13 @@ export const footer = {
 
 export const install = {
   store: "Add to Chrome",
+  // Before the store listing exists this is a status line, and the repository is the one button.
   none: "Coming to the Chrome Web Store",
-  // The small link under that button while a release exists and the store listing does not.
-  early: "Can’t wait? Load the build from GitHub",
+  github: "View on GitHub",
+  // The small link beside that button while a release exists and the store listing does not.
+  early: "Can’t wait? Install it by hand",
+  // The second button once the store listing exists.
+  source: "View source",
   // The header's small button has no room for the long label.
   noneShort: "Coming soon",
   notChrome: "Needs Chrome on a computer.",

@@ -1,24 +1,46 @@
-.wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.75rem;
-}
-
 .button {
   min-width: 14rem;
   max-width: 100%;
   text-align: center;
 }
 
-/* Always one line tall, so the switch after load moves nothing. */
-.extra {
+/* Where the store button will be: a label, so nothing on the page looks pressable and is not. */
+.status {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 0.625rem;
+  margin-bottom: 1rem;
+  font: 500 var(--text-xs) / 1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
 }
 
+/* A ring, not a filled dot: on its way, not there yet. */
+.pending {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+}
+
+/* Buttons side by side. What does not fit goes to the next line. */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+}
+
+.row > :global(.button) {
+  margin-block: 0.25rem;
+}
+
+/* Always one line tall, so the switch after load moves nothing. */
 .note {
   min-height: 1lh;
+  margin-top: 0.5rem;
   font-size: var(--text-xs);
   line-height: 1.5;
   color: var(--dim);
@@ -27,8 +49,36 @@
 .link {
   display: inline-flex;
   align-items: center;
+  gap: 0.375em;
   min-height: 2.75rem;
   font-size: var(--text-xs);
   color: var(--text);
+  text-decoration: none;
+}
+
+/* The words are underlined, the arrow beside them is not. */
+.label {
+  text-decoration: underline;
+  text-decoration-color: var(--track);
   text-underline-offset: 0.2em;
+}
+
+.row > .link {
+  font-size: 0.9375rem;
+}
+
+.arrow {
+  transition: transform 150ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover .label {
+    text-decoration-color: currentColor;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .link:hover .arrow {
+    transform: translateX(3px);
+  }
 }
